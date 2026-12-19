@@ -8,40 +8,56 @@
 </head>
 <body>
   <main class="card">
-    <div class="meta">
-      <span id="progress">1 / 7</span>
-      <button id="restartBtn" type="button" class="ghost-btn">最初から</button>
-    </div>
-
-    <p id="prompt" class="prompt"></p>
-
-    <div class="image-box">
-      <img id="artwork" src="" alt="イラスト" />
-    </div>
-
-    <div id="timerArea" class="timer-area">
-      <div class="ring-wrap">
-        <svg class="ring" viewBox="0 0 80 80">
-          <circle class="ring-bg" cx="40" cy="40" r="34" />
-          <circle id="ringProgress" class="ring-fg" cx="40" cy="40" r="34" />
-        </svg>
-        <span id="countdownText" class="countdown-text">5</span>
-      </div>
-      <button id="skipBtn" type="button" class="ghost-btn">今すぐ見る</button>
-    </div>
-
-    <section id="answerArea" class="answer-area hidden">
-      <div id="nicknameBox" class="nickname fade-item">
-        <span class="label">AIのニックネーム</span>
-        <h2 id="nickname"></h2>
-      </div>
-      <p id="description" class="description fade-item"></p>
+    <!-- 表紙（タイトルページ） -->
+    <section id="coverArea" class="cover-area">
+      <div class="cover-badge">企画①</div>
+      <h1 class="cover-title">AIニックネーム当て<br>を描きました</h1>
+      <p class="prompt">
+        生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？
+      </p>
+      <p class="cover-note">
+        全7問・各10秒のシンキングタイムのあと、AIのニックネームと説明が順番に表示されます。
+      </p>
+      <button id="startQuizBtn" type="button" class="primary-btn cover-btn">次へ（本編を始める）</button>
     </section>
 
-    <div class="nav-area">
-      <button id="prevBtn" type="button" class="secondary-btn">前へ</button>
-      <button id="nextBtn" type="button" class="primary-btn">次へ</button>
-    </div>
+    <!-- 本編 -->
+    <section id="quizArea" class="hidden">
+      <div class="meta">
+        <span id="progress">1 / 7</span>
+        <button id="restartBtn" type="button" class="ghost-btn">表紙に戻る</button>
+      </div>
+
+      <p id="prompt" class="prompt"></p>
+
+      <div class="image-box">
+        <img id="artwork" src="" alt="イラスト" />
+      </div>
+
+      <div id="timerArea" class="timer-area">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 80 80">
+            <circle class="ring-bg" cx="40" cy="40" r="34" />
+            <circle id="ringProgress" class="ring-fg" cx="40" cy="40" r="34" />
+          </svg>
+          <span id="countdownText" class="countdown-text">10</span>
+        </div>
+        <button id="skipBtn" type="button" class="ghost-btn">今すぐ見る</button>
+      </div>
+
+      <section id="answerArea" class="answer-area hidden">
+        <div id="nicknameBox" class="nickname fade-item">
+          <span class="label">AIのニックネーム</span>
+          <h2 id="nickname"></h2>
+        </div>
+        <p id="description" class="description fade-item"></p>
+      </section>
+
+      <div class="nav-area">
+        <button id="prevBtn" type="button" class="secondary-btn">前へ</button>
+        <button id="nextBtn" type="button" class="primary-btn">次へ</button>
+      </div>
+    </section>
   </main>
 
   <script src="script.js"></script>
