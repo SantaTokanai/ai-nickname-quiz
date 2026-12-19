@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const q = QUESTIONS[index];
 
     el.progress.textContent = `${index + 1} / ${QUESTIONS.length}`;
-    el.prompt.innerHTML = `<span class="subject-badge"><strong>${q.subject}</strong><br>を描きました</span><br>どんなニックネームを提案されたでしょう？`;
+    el.prompt.innerHTML = `<span class="subject-badge"><strong>${q.subject}</strong><br>を描きました</span><br>生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？`;
     el.artwork.src = q.image;
     el.artwork.alt = `${q.subject}のイラスト`;
 
@@ -177,6 +177,3 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (el.restartBtn) el.restartBtn.addEventListener("click", showCover);
 });
-```[cite: 6]
-
-保存後、ブラウザでスーパーリロード（`Ctrl+Shift+R` / `Cmd+Shift+R`）して「次へ（本編を始める）」から動作をご確認ください。
