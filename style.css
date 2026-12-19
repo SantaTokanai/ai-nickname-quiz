@@ -109,50 +109,65 @@ body {
   object-fit: contain;
 }
 
-.timer-area {
+/* タップでめくるブロック */
+.reveal-area {
   margin-top: 20px;
+}
+
+.reveal-card {
+  width: 100%;
+  text-align: left;
+  border: 2px solid #bfdbfe;
+  border-radius: 16px;
+  background: #eff6ff;
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  min-height: 104px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  gap: 16px;
 }
 
-.ring-wrap {
-  position: relative;
-  width: 80px;
-  height: 80px;
+.reveal-card.locked:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
 }
 
-.ring {
-  width: 80px;
-  height: 80px;
-  transform: rotate(-90deg);
+.reveal-card.opened {
+  border-color: var(--border);
+  background: #f8fafc;
+  cursor: default;
+  animation: flipReveal 0.35s ease;
 }
 
-.ring-bg, .ring-fg {
-  fill: none;
-  stroke-width: 7;
+@keyframes flipReveal {
+  0% { opacity: 0.4; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
-.ring-bg { stroke: #e5e7eb; }
-.ring-fg {
-  stroke: var(--accent);
-  stroke-linecap: round;
-  stroke-dasharray: 213.6;
-  stroke-dashoffset: 0;
-}
-
-.countdown-text {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 24px;
+.reveal-label {
+  font-size: 12px;
   font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.reveal-cover {
+  font-size: 17px;
+  font-weight: 800;
+  color: #1d4ed8;
+}
+
+.reveal-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .answer-area {
-  margin-top: 20px;
+  margin-top: 14px;
   padding: 16px;
   border-radius: 14px;
   background: #f8fafc;
