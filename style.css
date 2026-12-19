@@ -41,9 +41,22 @@ body {
 
 .prompt {
   margin: 0 0 16px;
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.7;
   font-weight: 600;
+}
+
+/* 「●●を真面目に描きました」の強調枠 */
+.subject-badge {
+  display: inline-block;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 2px solid #3b82f6;
+  border-radius: 10px;
+  padding: 3px 10px;
+  margin: 0 0 8px;
+  font-weight: 800;
+  font-size: 17px;
 }
 
 .image-box {
