@@ -43,14 +43,6 @@ const QUESTIONS = [
   }
 ];
 
-const DURATION_MS = 10000;
-const RING_LENGTH = 213.6;
-
-let index = 0;
-let rafId = null;
-let descTimerId = null;
-let startTime = 0;
-
 function scrollTopSafe() {
   try {
     window.scrollTo(0, 0);
@@ -58,6 +50,10 @@ function scrollTopSafe() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  let index = 0;
+  let isRevealed = false;
+  let descTimerId = null;
+
   const el = {
     coverArea: document.getElementById("coverArea"),
     quizArea: document.getElementById("quizArea"),
@@ -65,9 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     progress: document.getElementById("progress"),
     prompt: document.getElementById("prompt"),
     artwork: document.getElementById("artwork"),
-    timerArea: document.getElementById("timerArea"),
-    ringProgress: document.getElementById("ringProgress"),
-    countdownText: document.getElementById("countdownText"),
+    revealCard: document.getElementById("revealCard"),
     answerArea: document.getElementById("answerArea"),
     nicknameBox: document.getElementById("nicknameBox"),
     nickname: document.getElementById("nickname"),
@@ -78,16 +72,25 @@ document.addEventListener("DOMContentLoaded", () => {
     restartBtn: document.getElementById("restartBtn")
   };
 
-  function clearTimers() {
-    if (rafId) cancelAnimationFrame(rafId);
+  function clearDescTimer() {
     if (descTimerId) clearTimeout(descTimerId);
-    rafId = null;
     descTimerId = null;
   }
 
   function revealAnswer() {
-    clearTimers();
-    el.timerArea.classList.add("hidden");
+    if (isRevealed) return;
+    isRevealed = true;
+    clearDescTimer();
+
+    el.revealCard.classList.remove("locked");
+    el.revealCard.classList.add("opened");
+    el.revealCard.disabled = true;
+    el.revealCard.innerHTML = `
+      <div class="reveal-label">AIのニックネーム（表示済み）</div>
+      <div class="reveal-cover">${QUESTIONS[index].nickname}</div>
+    `;
+    el.skipBtn.disabled = true;
+
     el.answerArea.classList.remove("hidden");
     el.nicknameBox.classList.remove("show");
     el.description.classList.remove("show");
@@ -96,56 +99,44 @@ document.addEventListener("DOMContentLoaded", () => {
       el.nicknameBox.classList.add("show");
       descTimerId = setTimeout(() => {
         el.description.classList.add("show");
-      }, 650);
+      }, 450);
     });
   }
 
-  function tick(now) {
-    const elapsed = now - startTime;
-    const remainingMs = Math.max(0, DURATION_MS - elapsed);
-    const progress = Math.min(1, elapsed / DURATION_MS);
-
-    el.ringProgress.style.strokeDashoffset = String(RING_LENGTH * progress);
-    el.countdownText.textContent = String(Math.max(1, Math.ceil(remainingMs / 1000)));
-
-    if (elapsed >= DURATION_MS) {
-      revealAnswer();
-      return;
-    }
-    rafId = requestAnimationFrame(tick);
-  }
-
   function renderQuestion() {
-    clearTimers();
+    isRevealed = false;
+    clearDescTimer();
     const q = QUESTIONS[index];
 
     el.progress.textContent = `${index + 1} / ${QUESTIONS.length}`;
-    el.prompt.innerHTML = `<span class="subject-badge"><strong>${q.subject}</strong>を描きました</span><br>生成AIにどんなニックネームを提案されたでしょう？`;
+    el.prompt.innerHTML = `<span class="subject-badge"><strong>${q.subject}</strong><br>を真面目に描きました</span><br>生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？`;
     el.artwork.src = q.image;
     el.artwork.alt = `${q.subject}のイラスト`;
 
     el.nickname.textContent = q.nickname;
     el.description.textContent = q.description;
 
+    el.revealCard.disabled = false;
+    el.revealCard.classList.remove("opened");
+    el.revealCard.classList.add("locked");
+    el.revealCard.innerHTML = `
+      <div class="reveal-label">AIのニックネーム</div>
+      <div class="reveal-cover">👆 タップしてニックネームを見る</div>
+    `;
+    el.skipBtn.disabled = false;
+
     el.answerArea.classList.add("hidden");
     el.nicknameBox.classList.remove("show");
     el.description.classList.remove("show");
-    el.timerArea.classList.remove("hidden");
-
-    el.ringProgress.style.strokeDashoffset = "0";
-    el.countdownText.textContent = "10";
 
     el.prevBtn.disabled = index === 0;
     el.nextBtn.textContent = index === QUESTIONS.length - 1 ? "最初に戻る" : "次へ";
 
     scrollTopSafe();
-
-    startTime = performance.now();
-    rafId = requestAnimationFrame(tick);
   }
 
   function showCover() {
-    clearTimers();
+    clearDescTimer();
     el.quizArea.classList.add("hidden");
     el.coverArea.classList.remove("hidden");
     scrollTopSafe();
@@ -160,7 +151,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  if (el.revealCard) el.revealCard.addEventListener("click", revealAnswer);
   if (el.skipBtn) el.skipBtn.addEventListener("click", revealAnswer);
+
   if (el.prevBtn) {
     el.prevBtn.addEventListener("click", () => {
       if (index > 0) {
@@ -169,11 +162,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
   if (el.nextBtn) {
     el.nextBtn.addEventListener("click", () => {
       index = index < QUESTIONS.length - 1 ? index + 1 : 0;
       renderQuestion();
     });
   }
+
   if (el.restartBtn) el.restartBtn.addEventListener("click", showCover);
 });
