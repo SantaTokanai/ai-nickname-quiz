@@ -177,4 +177,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (el.restartBtn) el.restartBtn.addEventListener("click", showCover);
 });
-```[cite: 3]
+```[cite: 6]
+
+保存後、ブラウザでスーパーリロード（`Ctrl+Shift+R` / `Cmd+Shift+R`）して「次へ（本編を始める）」から動作をご確認ください。
