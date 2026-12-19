@@ -51,112 +51,129 @@ let rafId = null;
 let descTimerId = null;
 let startTime = 0;
 
-const el = {
-  coverArea: document.getElementById("coverArea"),
-  quizArea: document.getElementById("quizArea"),
-  startQuizBtn: document.getElementById("startQuizBtn"),
-  progress: document.getElementById("progress"),
-  prompt: document.getElementById("prompt"),
-  artwork: document.getElementById("artwork"),
-  timerArea: document.getElementById("timerArea"),
-  ringProgress: document.getElementById("ringProgress"),
-  countdownText: document.getElementById("countdownText"),
-  answerArea: document.getElementById("answerArea"),
-  nicknameBox: document.getElementById("nicknameBox"),
-  nickname: document.getElementById("nickname"),
-  description: document.getElementById("description"),
-  prevBtn: document.getElementById("prevBtn"),
-  nextBtn: document.getElementById("nextBtn"),
-  skipBtn: document.getElementById("skipBtn"),
-  restartBtn: document.getElementById("restartBtn")
-};
-
-function clearTimers() {
-  if (rafId) cancelAnimationFrame(rafId);
-  if (descTimerId) clearTimeout(descTimerId);
-  rafId = null;
-  descTimerId = null;
+function scrollTopSafe() {
+  try {
+    window.scrollTo(0, 0);
+  } catch (_) {}
 }
 
-function revealAnswer() {
-  clearTimers();
-  el.timerArea.classList.add("hidden");
-  el.answerArea.classList.remove("hidden");
-  el.nicknameBox.classList.remove("show");
-  el.description.classList.remove("show");
+document.addEventListener("DOMContentLoaded", () => {
+  const el = {
+    coverArea: document.getElementById("coverArea"),
+    quizArea: document.getElementById("quizArea"),
+    startQuizBtn: document.getElementById("startQuizBtn"),
+    progress: document.getElementById("progress"),
+    prompt: document.getElementById("prompt"),
+    artwork: document.getElementById("artwork"),
+    timerArea: document.getElementById("timerArea"),
+    ringProgress: document.getElementById("ringProgress"),
+    countdownText: document.getElementById("countdownText"),
+    answerArea: document.getElementById("answerArea"),
+    nicknameBox: document.getElementById("nicknameBox"),
+    nickname: document.getElementById("nickname"),
+    description: document.getElementById("description"),
+    prevBtn: document.getElementById("prevBtn"),
+    nextBtn: document.getElementById("nextBtn"),
+    skipBtn: document.getElementById("skipBtn"),
+    restartBtn: document.getElementById("restartBtn")
+  };
 
-  requestAnimationFrame(() => {
-    el.nicknameBox.classList.add("show");
-    descTimerId = setTimeout(() => {
-      el.description.classList.add("show");
-    }, 650);
-  });
-}
-
-function tick(now) {
-  const elapsed = now - startTime;
-  const remainingMs = Math.max(0, DURATION_MS - elapsed);
-  const progress = Math.min(1, elapsed / DURATION_MS);
-
-  el.ringProgress.style.strokeDashoffset = String(RING_LENGTH * progress);
-  el.countdownText.textContent = String(Math.max(1, Math.ceil(remainingMs / 1000)));
-
-  if (elapsed >= DURATION_MS) {
-    revealAnswer();
-    return;
+  function clearTimers() {
+    if (rafId) cancelAnimationFrame(rafId);
+    if (descTimerId) clearTimeout(descTimerId);
+    rafId = null;
+    descTimerId = null;
   }
-  rafId = requestAnimationFrame(tick);
-}
 
-function renderQuestion() {
-  clearTimers();
-  const q = QUESTIONS[index];
+  function revealAnswer() {
+    clearTimers();
+    el.timerArea.classList.add("hidden");
+    el.answerArea.classList.remove("hidden");
+    el.nicknameBox.classList.remove("show");
+    el.description.classList.remove("show");
 
-  el.progress.textContent = `${index + 1} / ${QUESTIONS.length}`;
-  el.prompt.innerHTML = `<span class="subject-badge"><strong>${q.subject}</strong><br>を真面目に描きました</span><br>生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？`;
-  el.artwork.src = q.image;
-  el.artwork.alt = `${q.subject}のイラスト`;
-
-  el.nickname.textContent = q.nickname;
-  el.description.textContent = q.description;
-
-  el.answerArea.classList.add("hidden");
-  el.nicknameBox.classList.remove("show");
-  el.description.classList.remove("show");
-  el.timerArea.classList.remove("hidden");
-
-  el.ringProgress.style.strokeDashoffset = "0";
-  el.countdownText.textContent = "10";
-
-  el.prevBtn.disabled = index === 0;
-  el.nextBtn.textContent = index === QUESTIONS.length - 1 ? "最初に戻る" : "次へ";
-
-  startTime = performance.now();
-  rafId = requestAnimationFrame(tick);
-}
-
-function showCover() {
-  clearTimers();
-  el.quizArea.classList.add("hidden");
-  el.coverArea.classList.remove("hidden");
-}
-
-el.startQuizBtn.addEventListener("click", () => {
-  index = 0;
-  el.coverArea.classList.add("hidden");
-  el.quizArea.classList.remove("hidden");
-  renderQuestion();
-});
-
-el.skipBtn.addEventListener("click", revealAnswer);
-el.prevBtn.addEventListener("click", () => {
-  if (index > 0) {
-    index -= 1;
-    renderQuestion();
+    requestAnimationFrame(() => {
+      el.nicknameBox.classList.add("show");
+      descTimerId = setTimeout(() => {
+        el.description.classList.add("show");
+      }, 650);
+    });
   }
+
+  function tick(now) {
+    const elapsed = now - startTime;
+    const remainingMs = Math.max(0, DURATION_MS - elapsed);
+    const progress = Math.min(1, elapsed / DURATION_MS);
+
+    el.ringProgress.style.strokeDashoffset = String(RING_LENGTH * progress);
+    el.countdownText.textContent = String(Math.max(1, Math.ceil(remainingMs / 1000)));
+
+    if (elapsed >= DURATION_MS) {
+      revealAnswer();
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function renderQuestion() {
+    clearTimers();
+    const q = QUESTIONS[index];
+
+    el.progress.textContent = `${index + 1} / ${QUESTIONS.length}`;
+    el.prompt.innerHTML = `<span class="subject-badge"><strong>${q.subject}</strong><br>を真面目に描きました</span><br>生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？`;
+    el.artwork.src = q.image;
+    el.artwork.alt = `${q.subject}のイラスト`;
+
+    el.nickname.textContent = q.nickname;
+    el.description.textContent = q.description;
+
+    el.answerArea.classList.add("hidden");
+    el.nicknameBox.classList.remove("show");
+    el.description.classList.remove("show");
+    el.timerArea.classList.remove("hidden");
+
+    el.ringProgress.style.strokeDashoffset = "0";
+    el.countdownText.textContent = "10";
+
+    el.prevBtn.disabled = index === 0;
+    el.nextBtn.textContent = index === QUESTIONS.length - 1 ? "最初に戻る" : "次へ";
+
+    scrollTopSafe();
+
+    startTime = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function showCover() {
+    clearTimers();
+    el.quizArea.classList.add("hidden");
+    el.coverArea.classList.remove("hidden");
+    scrollTopSafe();
+  }
+
+  if (el.startQuizBtn) {
+    el.startQuizBtn.addEventListener("click", () => {
+      index = 0;
+      el.coverArea.classList.add("hidden");
+      el.quizArea.classList.remove("hidden");
+      renderQuestion();
+    });
+  }
+
+  if (el.skipBtn) el.skipBtn.addEventListener("click", revealAnswer);
+  if (el.prevBtn) {
+    el.prevBtn.addEventListener("click", () => {
+      if (index > 0) {
+        index -= 1;
+        renderQuestion();
+      }
+    });
+  }
+  if (el.nextBtn) {
+    el.nextBtn.addEventListener("click", () => {
+      index = index < QUESTIONS.length - 1 ? index + 1 : 0;
+      renderQuestion();
+    });
+  }
+  if (el.restartBtn) el.restartBtn.addEventListener("click", showCover);
 });
-el.nextBtn.addEventListener("click", () => {
-  index = index < QUESTIONS.length - 1 ? index + 1 : 0;
-  renderQuestion();
-});
-el.restartBtn.addEventListener("click", showCover);
