@@ -178,5 +178,3 @@ document.addEventListener("DOMContentLoaded", () => {
   if (el.restartBtn) el.restartBtn.addEventListener("click", showCover);
 });
 ```[cite: 3]
-
-もし「カレーパンマン（1問目）だけ `を描きました` にして、2問目以降は `を真面目に描きました` に残したい」という場合は、そこだけ条件分岐を入れれば対応できます。
