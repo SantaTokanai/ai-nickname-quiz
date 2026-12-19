@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
     el.revealCard.classList.add("opened");
     el.revealCard.disabled = true;
     el.revealCard.innerHTML = `
-      <div class="reveal-label">AIのニックネーム（表示済み）</div>
+      <div class="reveal-label">AIが付けたニックネーム（表示済み）</div>
       <div class="reveal-cover">${QUESTIONS[index].nickname}</div>
     `;
     el.skipBtn.disabled = true;
@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const q = QUESTIONS[index];
 
     el.progress.textContent = `${index + 1} / ${QUESTIONS.length}`;
-    el.prompt.innerHTML = `<span class="subject-badge"><strong>${q.subject}</strong><br>を真面目に描きました</span><br>生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？`;
+    el.prompt.innerHTML = `<span class="subject-badge"><strong>${q.subject}</strong>を描きました</span><br>生成AIにどんなニックネームを提案されたでしょう？`;
     el.artwork.src = q.image;
     el.artwork.alt = `${q.subject}のイラスト`;
 
@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
     el.revealCard.classList.remove("opened");
     el.revealCard.classList.add("locked");
     el.revealCard.innerHTML = `
-      <div class="reveal-label">AIのニックネーム</div>
+      <div class="reveal-label">AIが付けたニックネーム</div>
       <div class="reveal-cover">👆 タップしてニックネームを見る</div>
     `;
     el.skipBtn.disabled = false;
