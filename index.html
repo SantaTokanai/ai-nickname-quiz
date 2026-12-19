@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企画①：AIニックネーム当て</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="meta">
+      <span id="progress">1 / 7</span>
+      <button id="restartBtn" type="button" class="ghost-btn">最初から</button>
+    </div>
+
+    <p id="prompt" class="prompt"></p>
+
+    <div class="image-box">
+      <img id="artwork" src="" alt="イラスト" />
+    </div>
+
+    <div id="timerArea" class="timer-area">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 80 80">
+          <circle class="ring-bg" cx="40" cy="40" r="34" />
+          <circle id="ringProgress" class="ring-fg" cx="40" cy="40" r="34" />
+        </svg>
+        <span id="countdownText" class="countdown-text">5</span>
+      </div>
+      <button id="skipBtn" type="button" class="ghost-btn">今すぐ見る</button>
+    </div>
+
+    <section id="answerArea" class="answer-area hidden">
+      <div id="nicknameBox" class="nickname fade-item">
+        <span class="label">AIのニックネーム</span>
+        <h2 id="nickname"></h2>
+      </div>
+      <p id="description" class="description fade-item"></p>
+    </section>
+
+    <div class="nav-area">
+      <button id="prevBtn" type="button" class="secondary-btn">前へ</button>
+      <button id="nextBtn" type="button" class="primary-btn">次へ</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
