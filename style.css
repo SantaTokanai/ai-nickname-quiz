@@ -30,6 +30,45 @@ body {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
 }
 
+.hidden { display: none; }
+
+/* 表紙 */
+.cover-area {
+  text-align: center;
+  padding: 20px 8px;
+}
+
+.cover-badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.cover-title {
+  margin: 0 0 18px;
+  font-size: 28px;
+  line-height: 1.45;
+  font-weight: 800;
+}
+
+.cover-note {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.cover-btn {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+}
+
 .meta {
   display: flex;
   justify-content: space-between;
@@ -46,17 +85,22 @@ body {
   font-weight: 600;
 }
 
-/* 「●●を真面目に描きました」の強調枠 */
+/* 「●●（改行）を真面目に描きました」の強調枠 */
 .subject-badge {
   display: inline-block;
   background: #eff6ff;
   color: #1d4ed8;
   border: 2px solid #3b82f6;
-  border-radius: 10px;
-  padding: 3px 10px;
-  margin: 0 0 8px;
+  border-radius: 12px;
+  padding: 8px 14px;
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.subject-badge strong {
+  font-size: 20px;
   font-weight: 800;
-  font-size: 17px;
 }
 
 .image-box {
@@ -123,8 +167,6 @@ body {
   background: #f8fafc;
   border: 1px solid #dbeafe;
 }
-
-.hidden { display: none; }
 
 .label {
   display: inline-block;
