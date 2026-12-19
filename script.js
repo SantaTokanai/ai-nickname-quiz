@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const q = QUESTIONS[index];
 
     el.progress.textContent = `${index + 1} / ${QUESTIONS.length}`;
-    el.prompt.innerHTML = `<span class="subject-badge"><strong>${q.subject}</strong><br>を真面目に描きました</span><br>生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？`;
+    el.prompt.innerHTML = `<span class="subject-badge"><strong>${q.subject}</strong><br>を描きました</span><br>どんなニックネームを提案されたでしょう？`;
     el.artwork.src = q.image;
     el.artwork.alt = `${q.subject}のイラスト`;
 
@@ -177,3 +177,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (el.restartBtn) el.restartBtn.addEventListener("click", showCover);
 });
+```[cite: 3]
+
+もし「カレーパンマン（1問目）だけ `を描きました` にして、2問目以降は `を真面目に描きました` に残したい」という場合は、そこだけ条件分岐を入れれば対応できます。
