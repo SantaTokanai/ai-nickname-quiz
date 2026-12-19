@@ -61,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     progress: document.getElementById("progress"),
     prompt: document.getElementById("prompt"),
     artwork: document.getElementById("artwork"),
+    revealArea: document.getElementById("revealArea"),
     revealCard: document.getElementById("revealCard"),
     answerArea: document.getElementById("answerArea"),
     nicknameBox: document.getElementById("nicknameBox"),
@@ -68,7 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
     description: document.getElementById("description"),
     prevBtn: document.getElementById("prevBtn"),
     nextBtn: document.getElementById("nextBtn"),
-    skipBtn: document.getElementById("skipBtn"),
     restartBtn: document.getElementById("restartBtn")
   };
 
@@ -82,14 +82,9 @@ document.addEventListener("DOMContentLoaded", () => {
     isRevealed = true;
     clearDescTimer();
 
-    el.revealCard.classList.remove("locked");
-    el.revealCard.classList.add("opened");
-    el.revealCard.disabled = true;
-    el.revealCard.innerHTML = `
-      <div class="reveal-label">AIが付けたニックネーム（表示済み）</div>
-      <div class="reveal-cover">${QUESTIONS[index].nickname}</div>
-    `;
-    el.skipBtn.disabled = true;
+    if (el.revealArea) {
+      el.revealArea.classList.add("hidden");
+    }
 
     el.answerArea.classList.remove("hidden");
     el.nicknameBox.classList.remove("show");
@@ -116,6 +111,9 @@ document.addEventListener("DOMContentLoaded", () => {
     el.nickname.textContent = q.nickname;
     el.description.textContent = q.description;
 
+    if (el.revealArea) {
+      el.revealArea.classList.remove("hidden");
+    }
     el.revealCard.disabled = false;
     el.revealCard.classList.remove("opened");
     el.revealCard.classList.add("locked");
@@ -123,7 +121,6 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="reveal-label">AIが付けたニックネーム</div>
       <div class="reveal-cover">👆 タップしてニックネームを見る</div>
     `;
-    el.skipBtn.disabled = false;
 
     el.answerArea.classList.add("hidden");
     el.nicknameBox.classList.remove("show");
@@ -152,7 +149,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (el.revealCard) el.revealCard.addEventListener("click", revealAnswer);
-  if (el.skipBtn) el.skipBtn.addEventListener("click", revealAnswer);
 
   if (el.prevBtn) {
     el.prevBtn.addEventListener("click", () => {
