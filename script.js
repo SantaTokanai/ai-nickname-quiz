@@ -43,7 +43,7 @@ const QUESTIONS = [
   }
 ];
 
-const DURATION_MS = 5000;
+const DURATION_MS = 10000;
 const RING_LENGTH = 213.6;
 
 let index = 0;
@@ -110,7 +110,7 @@ function renderQuestion() {
   const q = QUESTIONS[index];
 
   el.progress.textContent = `${index + 1} / ${QUESTIONS.length}`;
-  el.prompt.textContent = `「${q.subject}を真面目に描きました」生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？`;
+  el.prompt.innerHTML = `<span class="subject-badge">「${q.subject}を真面目に描きました」</span><br>生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？`;
   el.artwork.src = q.image;
   el.artwork.alt = `${q.subject}のイラスト`;
 
@@ -123,7 +123,7 @@ function renderQuestion() {
   el.timerArea.classList.remove("hidden");
 
   el.ringProgress.style.strokeDashoffset = "0";
-  el.countdownText.textContent = "5";
+  el.countdownText.textContent = "10";
 
   el.prevBtn.disabled = index === 0;
   el.nextBtn.textContent = index === QUESTIONS.length - 1 ? "最初に戻る" : "次へ";
