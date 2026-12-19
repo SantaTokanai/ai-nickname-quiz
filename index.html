@@ -12,10 +12,10 @@
     <section id="coverArea" class="cover-area">
       <h1 class="cover-title">●●●●<br>を真面目に描きました</h1>
       <p class="prompt">
-        生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？
+        生成AIにどんなニックネームを提案されたでしょう？
       </p>
       <p class="cover-note">
-        全7問。イラストを見たあと、ブロックをタップするとAIのニックネームと解説が表示されます。
+        全7問。イラストを見たあと、ブロックをタップするとAIが付けたニックネームと解説が表示されます。
       </p>
       <button id="startQuizBtn" type="button" class="primary-btn cover-btn">次へ（本編を始める）</button>
     </section>
@@ -35,17 +35,14 @@
 
       <div id="revealArea" class="reveal-area">
         <button id="revealCard" type="button" class="reveal-card locked">
-          <div class="reveal-label">AIのニックネーム</div>
+          <div class="reveal-label">AIが付けたニックネーム</div>
           <div class="reveal-cover">👆 タップしてニックネームを見る</div>
         </button>
-        <div class="reveal-actions">
-          <button id="skipBtn" type="button" class="ghost-btn">今すぐ見る</button>
-        </div>
       </div>
 
       <section id="answerArea" class="answer-area hidden">
         <div id="nicknameBox" class="nickname fade-item">
-          <span class="label">AIのニックネーム</span>
+          <span class="label">AIが付けたニックネーム</span>
           <h2 id="nickname"></h2>
         </div>
         <p id="description" class="description fade-item"></p>
