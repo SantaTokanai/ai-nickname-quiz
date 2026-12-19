@@ -52,6 +52,9 @@ let descTimerId = null;
 let startTime = 0;
 
 const el = {
+  coverArea: document.getElementById("coverArea"),
+  quizArea: document.getElementById("quizArea"),
+  startQuizBtn: document.getElementById("startQuizBtn"),
   progress: document.getElementById("progress"),
   prompt: document.getElementById("prompt"),
   artwork: document.getElementById("artwork"),
@@ -110,7 +113,7 @@ function renderQuestion() {
   const q = QUESTIONS[index];
 
   el.progress.textContent = `${index + 1} / ${QUESTIONS.length}`;
-  el.prompt.innerHTML = `<span class="subject-badge">「${q.subject}を真面目に描きました」</span><br>生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？`;
+  el.prompt.innerHTML = `<span class="subject-badge"><strong>${q.subject}</strong><br>を真面目に描きました</span><br>生成AIにわかりやすいニックネームを付けてと依頼したら、どんなニックネームを提案されたでしょう？`;
   el.artwork.src = q.image;
   el.artwork.alt = `${q.subject}のイラスト`;
 
@@ -132,6 +135,19 @@ function renderQuestion() {
   rafId = requestAnimationFrame(tick);
 }
 
+function showCover() {
+  clearTimers();
+  el.quizArea.classList.add("hidden");
+  el.coverArea.classList.remove("hidden");
+}
+
+el.startQuizBtn.addEventListener("click", () => {
+  index = 0;
+  el.coverArea.classList.add("hidden");
+  el.quizArea.classList.remove("hidden");
+  renderQuestion();
+});
+
 el.skipBtn.addEventListener("click", revealAnswer);
 el.prevBtn.addEventListener("click", () => {
   if (index > 0) {
@@ -143,9 +159,4 @@ el.nextBtn.addEventListener("click", () => {
   index = index < QUESTIONS.length - 1 ? index + 1 : 0;
   renderQuestion();
 });
-el.restartBtn.addEventListener("click", () => {
-  index = 0;
-  renderQuestion();
-});
-
-renderQuestion();
+el.restartBtn.addEventListener("click", showCover);
